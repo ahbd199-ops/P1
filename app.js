@@ -6,55 +6,100 @@ const VORTEXHOST_URL = "https://ahbd199-ops.github.io/vortexhost/";
 // رابط Discord Webhook الخاص بروم #الطلبات
 const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1579893015609344010/z7HviQ8RwPUIcMGZGTsKt3tGoaSEP8ktOwNYuf9SU1bPQCdfjt3yo9Ht-QApO6q1X4x1";
 
+// تحويل تقريبي بالدولار إلى الريال السعودي (1 USD ≈ 3.75 SAR)
+const USD_TO_SAR = 3.75;
+function toSar(usd) {
+  return Math.round(usd * USD_TO_SAR);
+}
+
+const HOSTING_TIERS = [
+  {
+    name: "Oracle",
+    subtitle: "الأضعف",
+    usd: 7.99,
+    sar: toSar(7.99),
+    specs: ["CPU 2 vCore", "RAM 4 GB", "NVMe 50 GB", "دعم فني 24/7"]
+  },
+  {
+    name: "Standard",
+    subtitle: "الأساسية",
+    usd: 14.99,
+    sar: toSar(14.99),
+    specs: ["CPU 4 vCore", "RAM 8 GB", "NVMe 100 GB", "دعم فني 24/7"]
+  },
+  {
+    name: "Pro",
+    subtitle: "الأكثر توازناً",
+    usd: 26.99,
+    sar: toSar(26.99),
+    specs: ["CPU 6 vCore", "RAM 16 GB", "NVMe 150 GB", "دعم فني 24/7"]
+  },
+  {
+    name: "Ultra",
+    subtitle: "الأقوى أداءً",
+    usd: 34.99,
+    sar: toSar(34.99),
+    specs: ["CPU 8 vCore", "RAM 32 GB", "NVMe 200 GB", "دعم فني 24/7"]
+  },
+  {
+    name: "Extreme",
+    subtitle: "للإحترافية",
+    usd: 39.99,
+    sar: toSar(39.99),
+    specs: ["CPU 10 vCore", "RAM 48 GB", "NVMe 300 GB", "دعم فني 24/7"]
+  },
+  {
+    name: "Ultimate",
+    subtitle: "الأقوى بلا حدود",
+    usd: 44.99,
+    sar: toSar(44.99),
+    specs: ["CPU 12 vCore", "RAM 64 GB", "NVMe 400 GB", "دعم فني 24/7"]
+  }
+];
+
 const CATEGORIES = [
   {
     id: "fivem",
     title: "فايف إم (FiveM)",
-    badge: "أداء عالٍ ومستقر",
-    desc: "خوادم مخصصة لتشغيل سيرفرات FiveM بسلاسة، حماية عالية، واستجابة منخفضة.",
+    badge: "لعبة أفضل ... بأداء أقوى",
+    desc: "حماية متقدمة • أعلى سرعة • دعم فني مستمر • بنية تحتية عالمية.",
     img: "https://img.utdstc.com/icon/bcb/fc5/bcbfc5ae3d074d8734b9f51e64f7e95d4325485e0c51661dcf3167e45d768a8d:600",
-    plans: [
-      { name: "FiveM Starter", usd: 14, sar: 53, specs: ["4 vCPU", "8 GB RAM", "100 GB NVMe", "حماية DDoS"] },
-      { name: "FiveM Pro", usd: 26, sar: 98, specs: ["6 vCPU", "16 GB RAM", "180 GB NVMe", "حماية DDoS + نسخ احتياطي"] },
-      { name: "FiveM Ultra", usd: 45, sar: 169, specs: ["10 vCPU", "32 GB RAM", "300 GB NVMe", "أداء قصوى + دعم فوري"] }
-    ]
+    plans: HOSTING_TIERS
   },
   {
     id: "assettocorsa",
     title: "أسيتو كورسا (Assetto Corsa)",
-    badge: "سباقات بدون تقطيع",
+    badge: "أعلى سرعة",
     desc: "خوادم مخصصة لسباقات Assetto Corsa والـ Mods وحزم السيارات والحلبات.",
     img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=900&q=80",
-    plans: [
-      { name: "AC Track", usd: 10, sar: 38, specs: ["2 vCPU", "6 GB RAM", "80 GB NVMe", "اتصال سريع"] },
-      { name: "AC Drift & Race", usd: 18, sar: 68, specs: ["4 vCPU", "12 GB RAM", "140 GB NVMe", "إدارة سهلة للـ Mods"] }
-    ]
+    plans: HOSTING_TIERS
   },
   {
     id: "minecraft",
     title: "ماين كرافت (Minecraft)",
-    badge: "إضافات ومودات",
+    badge: "دعم فني مستمر",
     desc: "خوادم سحابية جاهزة لتشغيل خوادم Minecraft والإضافات والـ Plugins باستقرار تام.",
     img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
-    plans: [
-      { name: "MC Lite", usd: 7, sar: 26, specs: ["2 vCPU", "4 GB RAM", "60 GB NVMe", "تشغيل سريع"] },
-      { name: "MC Network", usd: 15, sar: 56, specs: ["4 vCPU", "10 GB RAM", "120 GB NVMe", "دعم مودات وإضافات"] }
-    ]
+    plans: HOSTING_TIERS
   },
   {
     id: "protected",
     title: "الخوادم المحمية (Protected VPS)",
-    badge: "حماية وأمان",
+    badge: "حماية متقدمة",
     desc: "خوادم سحابية محمية للمشاريع الحساسة، البوتات، ولوحات الإدارة والتطوير.",
     img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80",
-    plans: [
-      { name: "Shield VPS 1", usd: 9, sar: 34, specs: ["2 vCPU", "4 GB RAM", "80 GB NVMe", "جدار حماية متقدم"] },
-      { name: "Shield VPS 2", usd: 19, sar: 71, specs: ["4 vCPU", "8 GB RAM", "160 GB NVMe", "حماية معززة + استقرار عالٍ"] }
-    ]
+    plans: HOSTING_TIERS
   }
 ];
 
 let sar = false;
+
+function formatPrice(plan) {
+  if (sar) {
+    return `${plan.sar} ريال`;
+  }
+  return `$${plan.usd.toFixed(2)}`;
+}
 
 function applyDeepRedSoftWhiteTheme() {
   const root = document.documentElement;
@@ -125,21 +170,31 @@ function applyDeepRedSoftWhiteTheme() {
       font-weight: 700 !important;
     }
 
+    .plan-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: #7f1d1d;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
     .plan-name {
       color: #181414 !important;
       font-weight: 700 !important;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
     }
 
     .price {
       color: #8b0000 !important;
       font-weight: 700 !important;
+      font-size: 1.35rem;
+      margin-top: 6px;
     }
 
     .price span {
       color: #6b5e5e !important;
       font-weight: 500 !important;
-      font-size: 0.85em;
+      font-size: 0.72em;
     }
 
     .card, .cat, .box, .panel, .plan-card, .order-box {
@@ -281,7 +336,7 @@ function applyBrand() {
   document.title = `${SITE_NAME} | الخوادم السحابية`;
   setTextById("brandHeader", `🔴 ${SITE_NAME}`);
   setTextById("domainPill", `${SITE_NAME} • ${activeUrl}`);
-  setTextById("heroDesc", `حلول سحابية سريعة ومستقرة في ${SITE_NAME} لخدمة أصحاب السيرفرات والمشاريع.`);
+  setTextById("heroDesc", `حلول سحابية سريعة ومستقرة في ${SITE_NAME} — لعبة أفضل ... بأداء أقوى.`);
   setTextById("orderTitle", `إرسال طلب خطة — ${SITE_NAME}`);
   setTextById("orderNote", `أدخل اسم الشخص ليتم إرسال الطلب تلقائياً إلى روم الطلبات في ديسكورد.`);
   setTextById("footerText", `${SITE_NAME} • جميع الحقوق محفوظة © 2026`);
@@ -349,10 +404,11 @@ function renderCats() {
           <div class="card">
             <div>
               <div class="plan-name">${p.name}</div>
-              <div class="price">${sar ? p.sar + " ريال" : "$" + p.usd} <span>/ شهرياً</span></div>
+              <span class="plan-sub">${p.subtitle}</span>
+              <div class="price">${formatPrice(p)} <span>شهرياً</span></div>
               <ul class="specs">${p.specs.map(s => `<li>${s}</li>`).join("")}</ul>
             </div>
-            <button class="btn btn-p" onclick="pickPlan('${c.title}', '${p.name}')">اختيار الخطة</button>
+            <button class="btn btn-p" onclick="pickPlan('${c.title}', '${p.name} ($${p.usd.toFixed(2)})')">اختر الخطة</button>
           </div>
         `).join("")}
       </div>
@@ -527,9 +583,7 @@ async function submitOrder(e) {
     } catch (_) {}
     if (msg) {
       msg.style.color = "#7f1d1d";
-      msg.textContent = `تعذر الإرسال التلقائي إلى ديسكورد، وتم نسخ الطلب للحافظة:
-
-${plainText}`;
+      msg.textContent = `تعذر الإرسال التلقائي إلى ديسكورد، وتم نسخ الطلب للحافظة:\n\n${plainText}`;
     }
   }
 
