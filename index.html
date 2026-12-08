@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P1 | الخوادم السحابية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav">
+      <div id="brandHeader" class="brand">🔴 P1</div>
+      <span id="domainPill" class="pill">P1 • الخوادم السحابية</span>
+      <div class="actions">
+        <button id="currBtn" type="button" class="btn btn-d" onclick="toggleCurr()">USD ($)</button>
+        <button type="button" class="btn btn-p" onclick="copySiteUrl()">نسخ رابط المتجر</button>
+        <a href="buy.html" class="btn btn-p">رابط الشراء المباشر</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>مرحباً بك في متجر P1</h1>
+      <p id="heroDesc">حلول سحابية سريعة ومستقرة في P1 لخدمة أصحاب السيرفرات والمشاريع.</p>
+      <div id="showcaseGrid" class="showcase"></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="tabs">
+      <button type="button" class="tab active" data-f="all" onclick="filterCat('all', this)">الكل</button>
+      <button type="button" class="tab" data-f="fivem" onclick="filterCat('fivem', this)">FiveM</button>
+      <button type="button" class="tab" data-f="assettocorsa" onclick="filterCat('assettocorsa', this)">Assetto Corsa</button>
+      <button type="button" class="tab" data-f="minecraft" onclick="filterCat('minecraft', this)">Minecraft</button>
+      <button type="button" class="tab" data-f="protected" onclick="filterCat('protected', this)">Protected VPS</button>
+    </div>
+
+    <div id="catsContainer"></div>
+
+    <section id="order" class="order-box">
+      <h2 id="orderTitle">إرسال طلب خطة — P1</h2>
+      <p id="orderNote">أدخل اسم الشخص ليتم إرسال الطلب تلقائياً إلى روم الطلبات في ديسكورد.</p>
+
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div class="form-grid">
+          <div>
+            <label for="uName">اسم الشخص *</label>
+            <input id="uName" type="text" placeholder="مثال: أبو زهره" required />
+          </div>
+          <div>
+            <label for="uCat">القسم</label>
+            <input id="uCat" type="text" placeholder="فايف إم (FiveM)" />
+          </div>
+          <div>
+            <label for="uPlan">الخطة</label>
+            <input id="uPlan" type="text" placeholder="FiveM Starter" />
+          </div>
+          <div>
+            <label for="uPay">طريقة الدفع</label>
+            <select id="uPay">
+              <option value="Apple Pay">Apple Pay</option>
+              <option value="بطاقة مدى / ائتمان">بطاقة مدى / ائتمان</option>
+              <option value="STC Pay">STC Pay</option>
+              <option value="تحويل بنكي">تحويل بنكي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="submitBtn" type="submit" class="btn btn-p">تأكيد الطلب</button>
+          <button type="button" class="btn btn-d" onclick="copyReq()">نسخ تفاصيل الطلب</button>
+        </div>
+        <div id="msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footerText">P1 • جميع الحقوق محفوظة © 2026</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P1 | رابط شراء مباشر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f2f2;
+      --surface: #faf8f8;
+      --surface-soft: #f0ecec;
+      --text: #181414;
+      --muted: #5c5050;
+      --red-dark: #7f1d1d;
+      --red-deep: #5c0000;
+      --border: #dfd0d0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(92, 0, 0, 0.06);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--red-deep);
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--red-dark);
+      box-shadow: 0 0 0 4px rgba(127, 29, 29, 0.16);
+    }
+
+    .pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--red-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 20px 60px;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(127, 29, 29, 0.15), transparent 45%),
+        linear-gradient(180deg, var(--surface) 0%, #f1eaea 100%);
+      border: 1px solid #d9b8b8;
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(92, 0, 0, 0.06);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.7rem;
+      color: var(--red-deep);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(92, 0, 0, 0.05);
+    }
+
+    .panel h2 {
+      margin: 0 0 16px;
+      font-size: 1.2rem;
+      color: var(--red-deep);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .plan-item {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .plan-item:hover {
+      border-color: var(--red-dark);
+      transform: translateY(-2px);
+    }
+
+    .plan-item.active {
+      background: #fff7f7;
+      border-color: var(--red-dark);
+      box-shadow: 0 6px 16px rgba(127, 29, 29, 0.14);
+    }
+
+    .plan-tag {
+      font-size: 0.78rem;
+      color: var(--red-dark);
+      font-weight: 600;
+    }
+
+    .plan-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .plan-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--red-dark);
+    }
+
+    .plan-specs {
+      margin: 0;
+      padding-right: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #d4c2c2;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--red-dark);
+      box-shadow: 0 0 0 3px rgba(127, 29, 29, 0.15);
+    }
+
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pay-btn {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1.5px solid #d4c2c2;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .pay-btn:hover {
+      border-color: var(--red-dark);
+    }
+
+    .pay-btn.active {
+      background: var(--red-dark);
+      color: #faf8f8;
+      border-color: var(--red-dark);
+    }
+
+    .apple-pay-btn {
+      width: 100%;
+      background: #111111;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .apple-pay-btn:hover {
+      background: #262626;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--red-dark);
+      color: #faf8f8;
+      border: 1px solid var(--red-deep);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--red-deep);
+    }
+
+    .link-box {
+      margin-top: 16px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--red-dark);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .link-box input {
+      flex: 1;
+      min-width: 200px;
+      background: var(--surface);
+      font-size: 0.85rem;
+    }
+
+    .copy-btn {
+      background: var(--red-dark);
+      color: #faf8f8;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-weight: 600;
+      white-space: pre-line;
+      font-size: 0.92rem;
+    }
+
+    .summary-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+
+    .summary-row:last-child {
+      margin-bottom: 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--red-dark);
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>P1 • بوابة الشراء المباشر</span>
+      </div>
+      <span class="pill">Apple Pay • بطاقات • تحويل بنكي</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>رابط شراء مباشر لمتجر P1</h1>
+      <p>اختر الخطة أو افتح رابط الشراء المخصص مباشرة، وأتمم الدفع عبر Apple Pay أو طرق الدفع الأخرى مع إرسال الطلب تلقائياً إلى روم الطلبات في ديسكورد.</p>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>1. اختر الخطة</h2>
+        <div class="plans-grid" id="plansList"></div>
+
+        <div class="link-box">
+          <input type="text" id="directBuyUrl" readonly aria-label="رابط الشراء المباشر" />
+          <button type="button" class="copy-btn" onclick="copyDirectBuyLink()">نسخ رابط الشراء</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>2. بيانات المشتري وطريقة الدفع</h2>
+
+        <form id="checkoutForm" onsubmit="handleCheckout(event)">
+          <div class="field">
+            <label for="buyerName">اسم المشتري / حساب ديسكورد *</label>
+            <input type="text" id="buyerName" placeholder="مثال: أبو زهره" required />
+          </div>
+
+          <div class="field">
+            <label for="buyerEmail">البريد الإلكتروني أو وسيلة التواصل</label>
+            <input type="text" id="buyerEmail" placeholder="name@example.com أو اسم في ديسكورد" />
+          </div>
+
+          <label>اختر طريقة الدفع</label>
+          <div class="pay-methods" id="payMethods">
+            <button type="button" class="pay-btn active" data-method="Apple Pay" onclick="selectPayment('Apple Pay', this)"> Apple Pay</button>
+            <button type="button" class="pay-btn" data-method="بطاقة مدى / ائتمان" onclick="selectPayment('بطاقة مدى / ائتمان', this)">💳 بطاقة بنكية</button>
+            <button type="button" class="pay-btn" data-method="STC Pay / محفظة رقمية" onclick="selectPayment('STC Pay / محفظة رقمية', this)">📱 STC Pay</button>
+            <button type="button" class="pay-btn" data-method="تحويل بنكي" onclick="selectPayment('تحويل بنكي', this)">🏦 تحويل بنكي</button>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>الخطة المختارة:</span>
+              <strong id="sumPlan">FiveM Starter</strong>
+            </div>
+            <div class="summary-row">
+              <span>طريقة الدفع:</span>
+              <strong id="sumMethod">Apple Pay</strong>
+            </div>
+            <div class="summary-row">
+              <span>الإجمالي المستحق:</span>
+              <span id="sumPrice">53 ريال ($14)</span>
+            </div>
+          </div>
+
+          <button type="button" class="apple-pay-btn" id="applePayQuickBtn" onclick="payWithApplePay()">
+            <span> ادفع الآن عبر Apple Pay</span>
+          </button>
+
+          <button type="submit" class="submit-btn" id="confirmOrderBtn">
+            تأكيد وإرسال الطلب
+          </button>
+
+          <div class="status-msg" id="checkoutMsg"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1579893015609344010/z7HviQ8RwPUIcMGZGTsKt3tGoaSEP8ktOwNYuf9SU1bPQCdfjt3yo9Ht-QApO6q1X4x1";
+    const EXTERNAL_PAYMENT_GATEWAY_URL = "";
+
+    const PLANS = [
+      { id: "fivem-starter", cat: "فايف إم (FiveM)", name: "FiveM Starter", sar: 53, usd: 14, specs: ["4 vCPU", "8 GB RAM", "حماية DDoS"] },
+      { id: "fivem-pro", cat: "فايف إم (FiveM)", name: "FiveM Pro", sar: 98, usd: 26, specs: ["6 vCPU", "16 GB RAM", "نسخ احتياطي"] },
+      { id: "fivem-ultra", cat: "فايف إم (FiveM)", name: "FiveM Ultra", sar: 169, usd: 45, specs: ["10 vCPU", "32 GB RAM", "دعم فوري"] },
+      { id: "shield-vps-1", cat: "خوادم محمية", name: "Shield VPS 1", sar: 34, usd: 9, specs: ["2 vCPU", "4 GB RAM", "جدار حماية متقدم"] }
+    ];
+
+    let selectedPlan = PLANS[0];
+    let selectedMethod = "Apple Pay";
+
+    function buildShareableBuyLink(planId) {
+      const base = window.location.href.split("?")[0];
+      return `${base}?plan=${encodeURIComponent(planId || selectedPlan.id)}`;
+    }
+
+    function updateSummaryAndLink() {
+      document.getElementById("sumPlan").textContent = `${selectedPlan.name} (${selectedPlan.cat})`;
+      document.getElementById("sumMethod").textContent = selectedMethod;
+      document.getElementById("sumPrice").textContent = `${selectedPlan.sar} ريال ($${selectedPlan.usd})`;
+      document.getElementById("directBuyUrl").value = buildShareableBuyLink(selectedPlan.id);
+    }
+
+    function renderPlans() {
+      const box = document.getElementById("plansList");
+      box.innerHTML = PLANS.map(p => `
+        <div class="plan-item ${p.id === selectedPlan.id ? "active" : ""}" onclick="choosePlan('${p.id}')">
+          <div>
+            <div class="plan-tag">${p.cat}</div>
+            <div class="plan-title">${p.name}</div>
+            <div class="plan-price">${p.sar} ريال <span>/ $${p.usd}</span></div>
+          </div>
+          <ul class="plan-specs">
+            ${p.specs.map(s => `<li>${s}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    function choosePlan(planId) {
+      const found = PLANS.find(p => p.id === planId);
+      if (found) {
+        selectedPlan = found;
+        renderPlans();
+        updateSummaryAndLink();
+      }
+    }
+
+    function selectPayment(method, btnEl) {
+      selectedMethod = method;
+      document.querySelectorAll(".pay-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      updateSummaryAndLink();
+    }
+
+    async function copyDirectBuyLink() {
+      const url = document.getElementById("directBuyUrl").value;
+      const msg = document.getElementById("checkoutMsg");
+      try {
+        await navigator.clipboard.writeText(url);
+        msg.style.color = "#166534";
+        msg.textContent = `تم نسخ رابط الشراء المباشر: ${url}`;
+      } catch (_) {
+        msg.style.color = "#7f1d1d";
+        msg.textContent = `رابط الشراء: ${url}`;
+      }
+    }
+
+    async function sendOrderWebhook(payload) {
+      try {
+        const res = await fetch(DISCORD_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) return true;
+        throw new Error("HTTP_" + res.status);
+      } catch (_) {
+        try {
+          const fd = new FormData();
+          fd.append("payload_json", JSON.stringify(payload));
+          await fetch(DISCORD_WEBHOOK_URL, { method: "POST", mode: "no-cors", body: fd });
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+    }
+
+    async function processOrder(overrideMethod) {
+      const msg = document.getElementById("checkoutMsg");
+      const name = document.getElementById("buyerName").value.trim();
+      const contact = document.getElementById("buyerEmail").value.trim() || "غير محدد";
+      const method = overrideMethod || selectedMethod;
+
+      if (!name) {
+        msg.style.color = "#7f1d1d";
+        msg.textContent = "اكتب اسم المشتري أولاً قبل إتمام الشراء.";
+        document.getElementById("buyerName").focus();
+        return;
+      }
+
+      msg.style.color = "#5c5050";
+      msg.textContent = `جاري تسجيل الطلب عبر ${method}...`;
+
+      const discordPayload = {
+        username: "P1 Checkout",
+        content: `طلب شراء جديد من **${name}** عبر **${method}**`,
+        embeds: [
+          {
+            title: " طلب شراء جديد — P1",
+            color: 8323072,
+            fields: [
+              { name: "اسم المشتري", value: name, inline: true },
+              { name: "طريقة الدفع", value: method, inline: true },
+              { name: "الخطة", value: `${selectedPlan.name} (${selectedPlan.cat})`, inline: false },
+              { name: "المبلغ", value: `${selectedPlan.sar} ريال ($${selectedPlan.usd})`, inline: true },
+              { name: "بيانات التواصل", value: contact, inline: true },
+              { name: "رابط الشراء", value: buildShareableBuyLink(selectedPlan.id), inline: false }
+            ],
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+
+      const sent = await sendOrderWebhook(discordPayload);
+
+      if (EXTERNAL_PAYMENT_GATEWAY_URL) {
+        const sep = EXTERNAL_PAYMENT_GATEWAY_URL.includes("?") ? "&" : "?";
+        const payUrl = `${EXTERNAL_PAYMENT_GATEWAY_URL}${sep}plan=${encodeURIComponent(selectedPlan.id)}&amount=${selectedPlan.sar}&method=${encodeURIComponent(method)}`;
+        msg.style.color = "#166534";
+        msg.textContent = sent
+          ? `تم إرسال الطلب إلى ديسكورد. جاري تحويلك إلى بوابة الدفع (${method})...`
+          : `جاري تحويلك إلى بوابة الدفع (${method})...`;
+        setTimeout(() => { window.location.href = payUrl; }, 700);
+        return;
+      }
+
+      if (sent) {
+        msg.style.color = "#166534";
+        msg.textContent = `تم تسجيل طلب (${name}) بطريقة (${method}) وإرساله إلى روم الطلبات في ديسكورد!`;
+      } else {
+        const fallback = `طلب P1:
+• الاسم: ${name}
+• الخطة: ${selectedPlan.name}
+• الدفع: ${method}
+• المبلغ: ${selectedPlan.sar} ريال`;
+        try { await navigator.clipboard.writeText(fallback); } catch (_) {}
+        msg.style.color = "#7f1d1d";
+        msg.textContent = `تعذر الإرسال التلقائي، وتم نسخ بيانات الطلب:
+
+${fallback}`;
+      }
+    }
+
+    function payWithApplePay() {
+      selectPayment("Apple Pay", document.querySelector('.pay-btn[data-method="Apple Pay"]'));
+      processOrder("Apple Pay");
+    }
+
+    function handleCheckout(e) {
+      e.preventDefault();
+      processOrder(selectedMethod);
+    }
+
+    (function initCheckout() {
+      const params = new URLSearchParams(window.location.search);
+      const planParam = params.get("plan");
+      if (planParam) {
+        const found = PLANS.find(p => p.id === planParam);
+        if (found) selectedPlan = found;
+      }
+      renderPlans();
+      updateSummaryAndLink();
+    })();
+  </script>
+</body>
+</html>
